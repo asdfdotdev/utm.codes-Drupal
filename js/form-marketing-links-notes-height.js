@@ -1,1 +1,1 @@
-(function(e,t){e.behaviors.utmDotCodesNotesHeight={attach:function(e){t(`utmDotCodesNotesHeight`,`.utm-dot-codes-size-to-content`,e).forEach(function(e){e.querySelectorAll(`textarea`).forEach(function(e){e.offsetHeight<e.scrollHeight&&(e.style.height=e.scrollHeight+`px`)})})}}})(Drupal,once);
+{let e=Drupal,t=once;e.behaviors.utmDotCodesNotesHeight={attach:function(e){t(`utmDotCodesNotesHeight`,`.utm-dot-codes-size-to-content`,e).forEach(function(e){e.querySelectorAll(`textarea`).forEach(function(e){e.offsetHeight<e.scrollHeight&&(e.style.height=e.scrollHeight+`px`)})})}}}
