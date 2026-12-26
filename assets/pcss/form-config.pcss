@@ -1,0 +1,35 @@
+form.utm-dot-codes-marketing-link-settings {
+  #edit-social-options {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 20px;
+    row-gap: 4px;
+
+    label.form-item__label.option {
+      display: flex;
+      flex-direction: row;
+      align-items: center;
+
+      i {
+        font-size: 24px;
+        margin-right: 4px;
+      }
+    }
+  }
+}
+
+@media (--tablet) {
+  form.utm-dot-codes-marketing-link-settings {
+    #edit-social-options {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+}
+
+@media (--desktop) {
+  form.utm-dot-codes-marketing-link-settings {
+    #edit-social-options {
+      grid-template-columns: repeat(4, 1fr);
+    }
+  }
+}

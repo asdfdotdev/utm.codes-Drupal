@@ -1,0 +1,10 @@
+langcode: en
+status: true
+dependencies:
+  module:
+    - utm_dot_codes
+id: utm_dot_codes_marketing_link_delete_action
+label: 'Delete marketing links'
+type: utm_dot_codes_marketing_link
+plugin: entity:delete_action:utm_dot_codes_marketing_link
+configuration: {  }

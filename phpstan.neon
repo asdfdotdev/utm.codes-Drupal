@@ -1,0 +1,10 @@
+parameters:
+  level: 5
+  phpVersion: 80400
+  paths:
+    - .
+  excludePaths:
+    - */node_modules/*
+    - */vendor/*
+    - */tests/*
+  treatPhpDocTypesAsCertain: false

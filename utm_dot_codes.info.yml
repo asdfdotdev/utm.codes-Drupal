@@ -1,0 +1,9 @@
+name: 'utm.codes'
+type: module
+description: 'A Drupal module that makes building analytics friendly links quick and easy.'
+package: asdf.dev
+core_version_requirement: ^11.4 || ^12
+configure: entity.utm_dot_codes_marketing_link.settings
+dependencies:
+  - drupal:taxonomy
+  - key:key

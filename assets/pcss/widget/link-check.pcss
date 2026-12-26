@@ -1,0 +1,40 @@
+.utm-dot-codes-marketing-link-form {
+  .utm-dot-codes-url-check-wrapper.form-wrapper {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 8px;
+
+    .form-item.form-type--url {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      margin: 0;
+
+      .ajax-progress.ajax-progress--throbber {
+        position: absolute;
+        right: 0;
+      }
+    }
+
+    .utm-dot-codes-url-check-status {
+      i {
+        color: var(--utmdc-gray);
+        border-radius: 100%;
+        font-size: 24px;
+
+        &.fa-circle-check {
+          color: var(--utmdc-green)
+        }
+
+        &.fa-circle-xmark {
+          color: var(--utmdc-red);
+        }
+
+        &.fa-circle-question {
+          color: var(--utmdc-gray-dark);
+        }
+      }
+    }
+  }
+}

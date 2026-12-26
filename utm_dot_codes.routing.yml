@@ -1,0 +1,7 @@
+entity.utm_dot_codes_marketing_link.settings:
+  path: 'admin/config/utm-dot-codes-marketing-link'
+  defaults:
+    _form: '\Drupal\utm_dot_codes\Form\MarketingLinkSettingsForm'
+    _title_callback: '\Drupal\utm_dot_codes\Form\MarketingLinkSettingsForm::getFormTitle'
+  requirements:
+    _permission: 'administer utm_dot_codes_marketing_link'

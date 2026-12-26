@@ -1,0 +1,10 @@
+langcode: en
+status: true
+dependencies:
+  enforced:
+    module:
+      - utm_dot_codes
+name: 'Marketing Link Labels'
+vid: utm_dot_codes_label
+description: 'Use labels to group related marketing links.'
+weight: 0

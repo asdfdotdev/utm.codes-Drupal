@@ -1,0 +1,19 @@
+include:
+  - project: $_GITLAB_TEMPLATES_REPO
+    ref: $_GITLAB_TEMPLATES_REF
+    file:
+      - '/includes/include.drupalci.main.yml'
+      - '/includes/include.drupalci.variables.yml'
+      - '/includes/include.drupalci.workflows.yml'
+
+variables:
+  CORE_PHP_MIN: '8.4'
+  SKIP_COMPOSER_LINT: '1'
+  SKIP_CSPELL: '1'
+  SKIP_ESLINT: '1'
+  SKIP_NIGHTWATCH: '1'
+  SKIP_PAGES: '1'
+  SKIP_STYLELINT: '1'
+  SKIP_TEST_ONLY_CHANGES: '1'
+  SKIP_TWIG_CS_FIXER: '1'
+  OPT_IN_TEST_DRUPAL_CMS: '0'

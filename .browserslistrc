@@ -1,0 +1,6 @@
+# Support browsers with significant market share, the last 2 versions, and ignore dead platforms
+> 0.5%
+last 2 versions
+Firefox ESR
+not dead
+not IE 11

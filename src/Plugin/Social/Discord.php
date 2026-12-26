@@ -1,0 +1,20 @@
+<?php
+
+namespace Drupal\utm_dot_codes\Plugin\Social;
+
+use Drupal\utm_dot_codes\Plugin\SocialBase;
+use Drupal\utm_dot_codes\Attribute\SocialAttribute;
+
+/**
+ * Creates a social option for Discord.
+ *
+ * @see \Drupal\utm_dot_codes\Plugin\SocialInterface
+ * @see \Drupal\utm_dot_codes\Plugin\SocialBase
+ */
+#[SocialAttribute(
+  id: 'utm_dot_codes_social_discord',
+  label: 'Discord',
+  value: 'discord',
+  css_class: 'fa-brands fa-discord',
+)]
+class Discord extends SocialBase {}
