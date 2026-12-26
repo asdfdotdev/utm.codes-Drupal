@@ -1,0 +1,38 @@
+form-marketing-link:
+  version: VERSION
+  css:
+    theme:
+      css/form-marketing-link.css: {}
+  js:
+    js/form-marketing-links-notes-height.js: { }
+  dependencies:
+    - core/drupal
+    - core/drupalSettings
+    - core/once
+
+form-config:
+  version: VERSION
+  css:
+    theme:
+      css/form-config.css: {}
+
+list-marketing-links:
+  version: VERSION
+  js:
+    js/list-marketing-links-copy.js: {}
+  dependencies:
+    - core/drupal
+    - core/drupalSettings
+    - core/once
+
+font-awesome:
+  version: 7.0.1
+  css:
+    theme:
+      "//cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css":
+        type: external
+        minified: true
+        attributes:
+          integrity: sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw==
+          crossorigin: anonymous
+          referrerpolicy: no-referrer

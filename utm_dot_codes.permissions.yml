@@ -1,0 +1,9 @@
+administer utm_dot_codes_marketing_link:
+  title: 'Administer marketing links'
+  restrict access: true
+edit utm_dot_codes_marketing_link:
+  title: 'Edit marketing link'
+delete utm_dot_codes_marketing_link:
+  title: 'Delete marketing link'
+create utm_dot_codes_marketing_link:
+  title: 'Create marketing link'

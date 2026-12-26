@@ -1,0 +1,54 @@
+utm_dot_codes.settings:
+  type: config_object
+  mapping:
+    filter:
+      type: mapping
+      label: 'Parameter Filtering'
+      mapping:
+        alphanumeric:
+          type: boolean
+          label: 'Alphanumeric Only'
+        lowercase:
+          type: boolean
+          label: 'Force Lowercase'
+        nospaces:
+          type: boolean
+          label: 'Remove spaces'
+    social:
+      type: sequence
+      label: 'Social'
+      sequence:
+        type: string
+        label: 'Social Options'
+    api_key:
+      type: string
+      label: 'Shortener API Key'
+    notes:
+      type: mapping
+      label: 'Link List Notes'
+      mapping:
+        preview:
+          type: boolean
+          label: 'Preview Notes'
+        truncate:
+          type: integer
+          label: 'Truncate Length'
+    shortener:
+      type: mapping
+      label: 'Link Shortener Settings'
+      mapping:
+        service:
+          type: string
+          label: 'ID of Active Service Plugin'
+        api_key:
+          type: string
+          label: 'API Key'
+        domain:
+          type: string
+          label: 'Short Domain'
+        domain_options:
+          type: sequence
+          label: 'Shortener Domain Options'
+          sequence:
+            type: string
+            label: 'Domain'

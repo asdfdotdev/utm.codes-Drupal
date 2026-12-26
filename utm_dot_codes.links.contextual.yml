@@ -1,0 +1,10 @@
+entity.utm_dot_codes_marketing_link.edit_form:
+  route_name: entity.utm_dot_codes_marketing_link.edit_form
+  group: utm_dot_codes_marketing_link
+  title: 'Edit'
+
+entity.utm_dot_codes_marketing_link.delete_form:
+  route_name: entity.utm_dot_codes_marketing_link.delete_form
+  group: utm_dot_codes_marketing_link
+  title: 'Delete'
+  weight: 10

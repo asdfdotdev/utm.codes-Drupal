@@ -1,0 +1,72 @@
+<?php
+
+/**
+ * @file
+ * Primary module hooks for utm.codes.
+ *
+ * Utm.codes is free software: you can redistribute it and/or modify
+ * it under the terms of the GNU General Public License as published by
+ * the Free Software Foundation, either version 2 of the License, or
+ * (at your option) any later version.
+ *
+ * utm.codes is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
+ * GNU General Public License for more details.
+ *
+ * You should have received a copy of the GNU General Public License
+ * along with utm.codes. If not, see <https://www.gnu.org/licenses/>.
+ *
+ * @copyright 2026 Chris Carlevato (https://asdf.dev)
+ * @license http://www.gnu.org/licenses/gpl-2.0.html
+ * @link https://utm.codes
+ */
+
+use Drupal\user\UserInterface;
+
+/**
+ * Implements hook_theme().
+ */
+function utm_dot_codes_theme(): array {
+  return [
+    'utm_dot_codes_marketing_link_form' => [
+      'render element' => 'form',
+    ],
+  ];
+}
+
+/**
+ * Implements hook_user_cancel().
+ */
+function utm_dot_codes_user_cancel($edit, UserInterface $account, $method): void {
+  switch ($method) {
+    case 'user_cancel_reassign':
+      // Anonymize marketing links.
+      $storage = \Drupal::entityTypeManager()->getStorage('utm_dot_codes_marketing_link');
+      $utm_dot_codes_marketing_link_ids = $storage->getQuery()
+        ->condition('uid', $account->id())
+        ->accessCheck(FALSE)
+        ->execute();
+
+      /** @var \Drupal\utm_dot_codes\Entity\MarketingLink $utm_dot_codes_marketing_link */
+      foreach ($storage->loadMultiple($utm_dot_codes_marketing_link_ids) as $utm_dot_codes_marketing_link) {
+        $utm_dot_codes_marketing_link->setOwnerId(0)->save();
+      }
+      break;
+  }
+}
+
+/**
+ * Implements hook_ENTITY_TYPE_predelete() for user entities.
+ */
+function utm_dot_codes_user_predelete(UserInterface $account): void {
+  // Delete marketing links that belong to this account.
+  $storage = \Drupal::entityTypeManager()->getStorage('utm_dot_codes_marketing_link');
+  $utm_dot_codes_marketing_link_ids = $storage->getQuery()
+    ->condition('uid', $account->id())
+    ->accessCheck(FALSE)
+    ->execute();
+  $storage->delete(
+    $storage->loadMultiple($utm_dot_codes_marketing_link_ids)
+  );
+}

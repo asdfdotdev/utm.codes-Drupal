@@ -1,0 +1,127 @@
+rules:
+  # ARBITRARY CODE EXECUTION SINKS (PHP & JS)
+  - id: generic-php-js-eval-sink
+    message: "Critical Risk: Dangerous eval() execution detected. This can lead to arbitrary code or script execution."
+    severity: ERROR
+    languages: [generic]
+    paths:
+      include: ["*.module", "*.inc", "*.install", "*.theme", "*.php", "*.js"]
+    pattern: eval(...)
+
+  - id: generic-php-system-sink
+    message: "Critical Risk: High-danger terminal system command execution function discovered."
+    severity: ERROR
+    languages: [generic]
+    paths:
+      include: ["*.module", "*.inc", "*.install", "*.theme", "*.php"]
+    pattern-either:
+      - pattern: system(...)
+      - pattern: exec(...)
+      - pattern: phpinfo()
+
+  - id: generic-php-insecure-file-inclusion
+    message: "Critical Risk: Dynamic evaluation inside file inclusion methods detected. Enforce static, absolute pathing wrappers."
+    severity: ERROR
+    languages: [generic]
+    paths:
+      include: ["*.module", "*.inc", "*.php"]
+    pattern-either:
+      - pattern: include(...)
+      - pattern: require(...)
+      - pattern: include_once(...)
+      - pattern: require_once(...)
+
+  # CROSS-SITE SCRIPTING (XSS) PREVENTION (DRUPAL & JS)
+  - id: generic-drupal-xss-markup-bypass
+    message: "Security Risk: Markup::create() completely bypasses Drupal's automatic HTML escaping engine. Ensure input is safely sanitized using Xss::filter() or Html::escape()."
+    severity: ERROR
+    languages: [generic]
+    paths:
+      include: ["*.module", "*.inc", "*.install", "*.theme", "*.php"]
+    pattern: Markup::create(...)
+
+  - id: generic-js-xss-innerHTML
+    message: "Security Risk: Direct assignment to innerHTML bypasses cross-site scripting (XSS) context protections. Use textContent or safe DOM manipulation instead."
+    severity: ERROR
+    languages: [generic]
+    paths:
+      include: ["*.js"]
+    pattern-either:
+      - pattern: $ELEMENT.innerHTML = ...
+      - pattern: document.write(...)
+
+  - id: generic-js-dynamic-script-injection
+    message: "Security Risk: Dynamically assigning locations or sources via location or window attributes can lead to DOM-based XSS or open redirects."
+    severity: ERROR
+    languages: [generic]
+    paths:
+      include: ["*.js"]
+    pattern: window.location = ...
+
+  # SQL INJECTION & DATABASE ABSTRACTION HARDENING
+  - id: generic-drupal-database-concatenation
+    message: "Security Risk: Direct string injection pattern inside a database query execution layout. Use placeholder arrays instead."
+    severity: ERROR
+    languages: [generic]
+    paths:
+      include: ["*.module", "*.inc", "*.install", "*.theme", "*.php"]
+    pattern: ->query(...)
+
+  - id: generic-drupal-deprecated-db-helper
+    message: "Security & Best Practice: Global db_query() or db_select() wrappers are deprecated and bypass modern parameter abstraction layers. Inject and use \\Drupal::database()->select() instead."
+    severity: WARNING
+    languages: [generic]
+    paths:
+      include: ["*.module", "*.inc", "*.install", "*.theme", "*.php"]
+    pattern-either:
+      - pattern: db_query(...)
+      - pattern: db_select(...)
+
+  # CLIENT-SIDE STORAGE & DATA LEAKAGE (JS)
+  - id: generic-js-insecure-storage
+    message: "Hardening Warning: Storing sensitive application tokens or secrets in localStorage or sessionStorage exposes them to XSS theft."
+    severity: WARNING
+    languages: [generic]
+    paths:
+      include: ["*.js"]
+    pattern-either:
+      - pattern: localStorage.setItem(...)
+      - pattern: sessionStorage.setItem(...)
+
+  # WEAK ENTROPY & CRYPTOGRAPHY
+  - id: generic-php-js-weak-crypto
+    message: "Hardening Warning: Cryptographically broken or predictable hash/random methodologies found (md5, sha1, Math.random). Use cryptographically secure methods."
+    severity: WARNING
+    languages: [generic]
+    paths:
+      include: ["*.module", "*.inc", "*.install", "*.theme", "*.php", "*.js"]
+    pattern-either:
+      - pattern: md5(...)
+      - pattern: sha1(...)
+      - pattern: Math.random()
+
+  # DRUPAL CORE API BEST PRACTICES
+  - id: generic-drupal-insecure-form-input
+    message: "Quality & Security Warning: Avoid bypassing the Form API. Use $form_state->getValue() instead of fetching raw data directly from the \\Drupal::request() global scope."
+    severity: WARNING
+    languages: [generic]
+    paths:
+      include: ["*.module", "*.inc", "*.php"]
+    pattern: \Drupal::request()->...
+
+  - id: generic-drupal-missing-translation-wrapper
+    message: "Best Practice: Raw string printing detected. Wrap user-facing interface text inside the t() translation construct to ensure XSS sanitization and multi-language translation framework registry."
+    severity: WARNING
+    languages: [generic]
+    paths:
+      include: ["*.module", "*.inc", "*.theme", "*.php"]
+    pattern: print "..."
+
+  # NETWORK TRANSPORT & PROTOCOL HARDENING
+  - id: generic-js-insecure-http-request
+    message: "Hardening Warning: Insecure http:// endpoint protocol detected in asset routine. Force secure encrypted https:// paths for all external calls."
+    severity: WARNING
+    languages: [generic]
+    paths:
+      include: ["*.js"]
+    pattern: "http://"

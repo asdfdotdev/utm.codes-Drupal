@@ -1,0 +1,19 @@
+<div class="layout-form clearfix">
+  <div class="layout-region layout-region--main">
+    <div class="layout-region__content">
+      {{ form|without('advanced', 'meta', 'footer', 'actions') }}
+    </div>
+  </div>
+  <div class="layout-region layout-region--secondary">
+    <div class="layout-region__content">
+      {{ form.meta }}
+      {{ form.advanced }}
+    </div>
+  </div>
+  <div class="layout-region layout-region--footer">
+    <div class="layout-region__content">
+      {{ form.footer }}
+      {{ form.actions }}
+    </div>
+  </div>
+</div>

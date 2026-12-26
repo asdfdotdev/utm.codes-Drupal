@@ -1,0 +1,11 @@
+entity.utm_dot_codes_marketing_link.settings:
+  title: 'Marketing Link Settings'
+  description: 'Configure marketing link settings.'
+  route_name:  entity.utm_dot_codes_marketing_link.settings
+  parent: system.admin_config_development
+
+entity.utm_dot_codes_marketing_link.collection:
+  title: 'Marketing Links'
+  description: 'List of marketing links.'
+  route_name: entity.utm_dot_codes_marketing_link.collection
+  parent: system.admin_content

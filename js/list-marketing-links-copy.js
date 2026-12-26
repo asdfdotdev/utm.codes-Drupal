@@ -1,0 +1,1 @@
+(function(e,t){e.behaviors.utmDotCodesLinkCopy={attach:function(e){t(`utmDotCodesLinkCopy`,`.utm-dot-codes-link-copy`,e).forEach(function(e){e.addEventListener(`pointerdown`,function(e){e.preventDefault(),e.currentTarget.select()})})}}})(Drupal,once);

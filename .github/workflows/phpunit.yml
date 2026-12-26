@@ -1,0 +1,110 @@
+name: PHPUnit
+
+on:
+  push:
+    branches:
+      - main
+      - development
+  pull_request:
+    branches:
+    types: [closed]
+  schedule:
+    - cron: '0 0 * * 6'
+
+jobs:
+  test-php:
+    name: Drupal ${{ matrix.drupal-versions }} - PHP ${{ matrix.php-versions }} on ${{ matrix.operating-system }}
+    runs-on: ${{ matrix.operating-system }}
+    services:
+      mysql-service:
+        image: mysql:8.4
+        env:
+          MYSQL_ROOT_PASSWORD: root
+        ports:
+          - 3306:3306
+        options: >-
+          --health-cmd="mysqladmin ping"
+          --health-interval=10s
+          --health-timeout=5s
+          --health-retries=3
+    strategy:
+      matrix:
+        php-versions: [ '8.5', '8.4' ]
+        drupal-versions: [ '~12.0.0', '~11.5.0', '~11.4.0' ]
+        operating-system: [ ubuntu-26.04 ]
+        exclude:
+          - drupal-versions: '~12.0.0'
+            php-versions: '8.4'
+        include:
+          - drupal-versions: '~12.0.0'
+            extra_phpunit_flags: "--do-not-fail-on-phpunit-deprecation --do-not-fail-on-phpunit-notice --do-not-fail-on-phpunit-warning"
+    env:
+      MODULE_NAME: utm_dot_codes
+
+    steps:
+      - name: Setup PHP
+        # Commit hash for v2.41.0: https://github.com/shivammathur/setup-php/releases/tag/2.41.0
+        uses: shivammathur/setup-php@c91f2a269170e088f7ac26baf75b2ed61772ce8a
+        with:
+          php-version: ${{ matrix.php-versions }}
+          extensions: dom, curl, libxml, mbstring, zip, pdo_mysql, pdo_sqlite, gd, mbstring
+          ini-values: post_max_size=256M, max_execution_time=180
+          coverage: xdebug
+
+      - name: Log Debug Information
+        run: |
+          echo "$GITHUB_REF"
+          echo "$GITHUB_EVENT_NAME"
+          php --version
+          mysql --version
+          lsb_release -a
+
+      - name: Checkout utm.codes
+        # Commit hash for v7.0.1: https://github.com/actions/checkout/releases/tag/v7.0.1
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          fetch-depth: 0
+          path: module
+
+      - name: Get Composer Cache
+        # Commit hash for v6.1.0: https://github.com/actions/cache/releases/tag/v6.1.0
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9
+        with:
+          path: ~/.cache/composer
+          key: ${{ runner.os }}-php-${{ matrix.php-versions }}-drupal-${{ matrix.drupal-versions }}-${{ hashFiles('module/composer.json') }}
+          restore-keys: |
+            ${{ runner.os }}-php-${{ matrix.php-versions }}-drupal-${{ matrix.drupal-versions }}-
+
+      - name: Install Drupal and Dependencies
+        run: |
+          composer config --global preferred-install.drupal/core source
+          composer create-project drupal/recommended-project:${{ matrix.drupal-versions }} drupal --no-interaction --no-install
+          cd drupal
+          rm -f composer.lock
+          composer config repositories.module '{"type": "path", "url": "../module"}'
+          composer require drupal/${{ env.MODULE_NAME }}:@dev drupal/core-dev:${{ matrix.drupal-versions }} --no-interaction --with-all-dependencies
+
+      - name: Symlink utm.codes
+        run: |
+          mkdir -p drupal/web/modules/custom
+          ln -s "$GITHUB_WORKSPACE/module" "drupal/web/modules/custom/${{ env.MODULE_NAME }}"
+
+      - name: Start server
+        run: |
+          php -S 127.0.0.1:8080 -t drupal/web/ > /tmp/php-server.log 2>&1 &
+          curl --silent --fail --retry 10 --retry-delay 1 --retry-connrefused http://127.0.0.1:8080 || (cat /tmp/php-server.log && exit 1)
+
+      - name: Run PHPUnit Tests
+        env:
+          SIMPLETEST_DB: mysql://root:root@127.0.0.1:3306/drupal
+          SIMPLETEST_BASE_URL: http://127.0.0.1:8080
+          BROWSERTEST_OUTPUT_DIRECTORY: /tmp
+        run: |
+          FLAGS="--display-all-issues --do-not-fail-on-deprecation --do-not-fail-on-notice"
+
+          if [ "$(drupal/vendor/bin/phpunit --version | sed -E 's/^PHPUnit ([0-9]+).*/\1/')" -ge 12 ]; then
+            FLAGS="$FLAGS --do-not-fail-on-phpunit-deprecation --do-not-fail-on-phpunit-notice --do-not-fail-on-phpunit-warning"
+          fi
+
+          drupal/vendor/bin/phpunit -c drupal/web/core/phpunit.xml.dist "drupal/web/modules/custom/${{ env.MODULE_NAME }}/tests" \
+            $FLAGS

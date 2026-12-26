@@ -1,0 +1,22 @@
+entity.utm_dot_codes_marketing_link.settings:
+  title: 'Settings'
+  route_name: entity.utm_dot_codes_marketing_link.settings
+  base_route: entity.utm_dot_codes_marketing_link.settings
+entity.utm_dot_codes_marketing_link.view:
+  title: 'View'
+  route_name: entity.utm_dot_codes_marketing_link.canonical
+  base_route: entity.utm_dot_codes_marketing_link.canonical
+entity.utm_dot_codes_marketing_link.edit_form:
+  title: 'Edit'
+  route_name: entity.utm_dot_codes_marketing_link.edit_form
+  base_route: entity.utm_dot_codes_marketing_link.canonical
+entity.utm_dot_codes_marketing_link.delete_form:
+  title: 'Delete'
+  route_name: entity.utm_dot_codes_marketing_link.delete_form
+  base_route: entity.utm_dot_codes_marketing_link.canonical
+  weight: 10
+entity.utm_dot_codes_marketing_link.collection:
+  title: 'Marketing Links'
+  route_name: entity.utm_dot_codes_marketing_link.collection
+  base_route: system.admin_content
+  weight: 10

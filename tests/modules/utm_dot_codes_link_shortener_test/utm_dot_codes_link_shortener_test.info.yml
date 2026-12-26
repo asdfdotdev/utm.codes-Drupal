@@ -1,0 +1,8 @@
+name: 'utm.codes Link Shortener Plugin Test'
+type: module
+description: 'A link shortener plugin test module for utm_dot_codes.'
+package: asdf.dev
+core_version_requirement: ^11.4 || ^12
+version: 1.0.0
+dependencies:
+  - utm_dot_codes:utm_dot_codes

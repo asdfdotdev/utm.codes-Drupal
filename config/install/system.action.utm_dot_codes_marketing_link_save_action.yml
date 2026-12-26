@@ -1,0 +1,10 @@
+langcode: en
+status: true
+dependencies:
+  module:
+    - utm_dot_codes
+id: utm_dot_codes_marketing_link_save_action
+label: 'Save marketing links'
+type: utm_dot_codes_marketing_link
+plugin: entity:save_action:utm_dot_codes_marketing_link
+configuration: {  }

@@ -1,0 +1,13 @@
+services:
+  plugin.manager.utm_dot_codes_social:
+    class: Drupal\utm_dot_codes\Plugin\SocialManager
+    arguments:
+      - '@container.namespaces'
+      - '@cache.discovery'
+      - '@module_handler'
+  plugin.manager.utm_dot_codes_link_shorten:
+    class: Drupal\utm_dot_codes\Plugin\LinkShortenerManager
+    arguments:
+      - '@container.namespaces'
+      - '@cache.discovery'
+      - '@module_handler'
